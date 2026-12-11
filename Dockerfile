@@ -13,7 +13,7 @@
 #   - Ex: hexpm/elixir:1.14.0-erlang-24.3.4-debian-bullseye-20210902-slim
 #
 ARG ELIXIR_VERSION=1.18.6
-ARG OTP_VERSION=27.3.4.20
+ARG OTP_VERSION=27.3.4.21
 ARG DEBIAN_VERSION=bookworm-20261123-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
