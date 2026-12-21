@@ -250,5 +250,11 @@
   },
   "start.hint.privacy": {
     "defaultMessage": "Dieses Tool darf nur in Bildungskontexten genutzt werden. Die Eingabe sensibler Daten ist zu vermeiden."
+  },
+  "maintenance.notice": {
+    "defaultMessage": "WordCharts wird zeitnahe durch eine neue Version abgelöst. Es kann bis dahin nur lesend auf alte Ressourcen zugegriffen werden."
+  },
+  "maintenance.shutdown": {
+    "defaultMessage": "Die aktuelle Version von WordCharts wird am {date} vollständig abgeschalten."
   }
 }

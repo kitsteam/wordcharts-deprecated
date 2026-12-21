@@ -217,5 +217,11 @@
   },
   "wordchart.empty": {
     "defaultMessage": "This word chart is currently empty."
+  },
+  "maintenance.notice": {
+    "defaultMessage": "WordCharts will soon be replaced by a new version. Until then, existing charts can only be viewed."
+  },
+  "maintenance.shutdown": {
+    "defaultMessage": "The current version of WordCharts will be shut down completely on {date}."
   }
 }

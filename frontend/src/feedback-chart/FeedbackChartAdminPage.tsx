@@ -10,6 +10,7 @@ import { themeGreyColors, themeMixedColors } from '../shared/colors'
 import { FormattedMessage } from 'react-intl'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
+import { READ_ONLY_MODE } from '../shared/maintenance'
 
 interface FeedbackChartAdminPageProps {
   reactWordchartSettingsFromServer: ReactWordcloudSettings
@@ -24,7 +25,7 @@ function FeedbackChartAdminPage({ words, reactWordchartSettingsFromServer, color
   const [newReactWordcloudSettings, setNewReactWordcloudSettings] = useState<ReactWordcloudSettings>({})
 
   useEffect(() => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
     channel.push('update_chart', { admin_url_id: adminId, settings: { wordchartSettings: newReactWordcloudSettings } })
   }, [newReactWordcloudSettings, adminId, channel])
 
@@ -53,7 +54,7 @@ function FeedbackChartAdminPage({ words, reactWordchartSettingsFromServer, color
     setNewReactWordcloudSettings({ ...reactWordchartSettingsFromServer, ...{ colors: themeMixedColors } })
   }
 
-  const showSharingOption = channel !== undefined && (words === undefined || words.length === 0)
+  const showSharingOption = !READ_ONLY_MODE && channel !== undefined && (words === undefined || words.length === 0)
   const defaultWordchartSettingsFeedback = { ...defaultWordchartSettings, ...{ colors: themeGreyColors } }
 
   return (

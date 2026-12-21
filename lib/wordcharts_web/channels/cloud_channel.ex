@@ -8,6 +8,12 @@ defmodule WordchartsWeb.ChartChannel do
 
   require Logger
 
+  # WordCharts is in read-only maintenance mode: only joining a chart and
+  # listing its words is allowed. All other events (adding words, which would
+  # call the NLP tagger, changing settings, deleting words, ...) are rejected by
+  # the guard clause below. The handlers are kept but are not reachable.
+  @read_only_events ["list_words"]
+
   def join("chart:" <> chart_id, params, socket) do
     chart = Charts.get_chart!(chart_id)
     admin_url_id = params["admin_url_id"]
@@ -25,6 +31,10 @@ defmodule WordchartsWeb.ChartChannel do
     else
       {:error, %{reason: "not supported for this type"}}
     end
+  end
+
+  def handle_in(event, _params, socket) when event not in @read_only_events do
+    {:reply, {:error, %{reason: "read only"}}, socket}
   end
 
   def handle_in("list_words", params, socket) do

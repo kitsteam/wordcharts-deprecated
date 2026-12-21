@@ -14,6 +14,7 @@ import { themeGreyColors, themeMixedColors } from '../shared/colors'
 import { FormattedMessage } from 'react-intl'
 import ResponsivePagination from 'react-responsive-pagination'
 import 'bootstrap/dist/css/bootstrap.css'
+import { READ_ONLY_MODE } from '../shared/maintenance'
 
 interface LiveChartAdminPageProps {
   reactWordchartSettingsFromServer: ReactWordcloudSettings
@@ -42,25 +43,25 @@ function LiveChartAdminPage({ words, reactWordchartSettingsFromServer, filterFro
   }, [words])
 
   useEffect(() => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
 
     channel.push('update_chart', { admin_url_id: adminId, settings: { wordchartSettings: newReactWordcloudSettings } })
   }, [newReactWordcloudSettings, adminId, channel])
 
   useEffect(() => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
 
     channel.push('update_chart', { admin_url_id: adminId, language: newLanguage })
   }, [adminId, channel, newLanguage])
 
   useEffect(() => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
 
     channel.push('update_chart', { admin_url_id: adminId, grammatical_search_filter: newFilter })
   }, [newFilter, adminId, channel])
 
   useEffect(() => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
 
     channel.push('update_chart', { admin_url_id: adminId, settings: { grammaticalCategoryColors: newColors } })
   }, [newColors, adminId, channel])
@@ -109,25 +110,27 @@ function LiveChartAdminPage({ words, reactWordchartSettingsFromServer, filterFro
     <Layout>
       <div className="mt-2">
         <div>
-          <Row >
-            <span>
-              <FormattedMessage
+          {!READ_ONLY_MODE && <>
+            <Row >
+              <span>
+                <FormattedMessage
                 id="live.admin.header.subline"
                 defaultMessage="Enter text to count and categorize words"
               />
-            </span>
-          </Row>
-          <Row >
-            <Col>
+              </span>
+            </Row>
+            <Row >
+              <Col>
 
-              <Card>
-                <Card.Body>
-                  <TextInputForm />
-                </Card.Body>
-              </Card>
+                <Card>
+                  <Card.Body>
+                    <TextInputForm />
+                  </Card.Body>
+                </Card>
 
-            </Col>
-          </Row>
+              </Col>
+            </Row>
+          </>}
           <AdminOptionToolbar
             id={id}
             adminId={adminId}

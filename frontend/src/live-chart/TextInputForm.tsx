@@ -4,6 +4,7 @@ import Button from 'react-bootstrap/Button'
 import Alert from 'react-bootstrap/Alert'
 import { WebsocketContext } from '../shared/PhoenixWebsocketProvider'
 import { FormattedMessage, useIntl } from 'react-intl'
+import { READ_ONLY_MODE } from '../shared/maintenance'
 
 const MAX_LENGTH = import.meta.env.VITE_NLP_WORD_TAGGER_MAX_INPUT !== undefined ? parseInt(import.meta.env.VITE_NLP_WORD_TAGGER_MAX_INPUT, 10) : 500
 
@@ -45,7 +46,7 @@ function TextInputForm(): React.ReactElement {
   }
 
   const submit = (event: React.SyntheticEvent<HTMLFormElement>): void => {
-    if (channel === undefined) return
+    if (READ_ONLY_MODE || channel === undefined) return
 
     (event.target as HTMLFormElement).reset()
     event.preventDefault()

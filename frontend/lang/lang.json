@@ -65,6 +65,12 @@
   "live.text.toggler.tokenizerActive": {
     "defaultMessage": "Tag grammar cateogries of input"
   },
+  "maintenance.notice": {
+    "defaultMessage": "WordCharts will soon be replaced by a new version. Until then, existing charts can only be viewed."
+  },
+  "maintenance.shutdown": {
+    "defaultMessage": "The current version of WordCharts will be shut down completely on {date}."
+  },
   "sharemodal.title": {
     "defaultMessage": "Share"
   },

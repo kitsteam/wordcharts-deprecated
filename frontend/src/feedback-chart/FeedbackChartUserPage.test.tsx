@@ -5,6 +5,9 @@ import { RestChartContext } from './RestChartProvider'
 import { FeedbackChartUserPage } from './FeedbackChartUserPage'
 import { IntlProvider } from 'react-intl'
 
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('../shared/maintenance', () => ({ READ_ONLY_MODE: false }))
+
 const chart = { grammatical_search_filter: [], name: 'test', language: 'de', chart_type: 'live', id: '123', admin_url_id: '456', settings: {}, words: [], created_at: new Date(), updated_at: new Date() }
 
 describe('FeedbackChartUserPage', () => {

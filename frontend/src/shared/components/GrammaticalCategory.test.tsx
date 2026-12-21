@@ -5,6 +5,9 @@ import { GrammaticalCategory } from './GrammaticalCategory'
 import { Channel } from 'phoenix'
 import { IntlProvider } from 'react-intl'
 
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('../maintenance', () => ({ READ_ONLY_MODE: false }))
+
 describe('GrammaticalCategory', () => {
   vi.mock('phoenix', () => {
     const Socket = vi.fn()

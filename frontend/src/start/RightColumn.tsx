@@ -8,11 +8,15 @@ import { ServerChartResponse } from '../shared/types'
 import { NAVIGATION_PATH_PREFIX } from '../shared/api'
 import { detectSupportedLanguage } from '../shared/utils'
 import kitsLogoUrl from '../assets/images/kits-logo.svg'
+import { READ_ONLY_MODE } from '../shared/maintenance'
+import { MaintenanceNotice } from '../shared/components/MaintenanceNotice'
 
 function RightColumn(): React.ReactElement {
   const navigate = useNavigate()
 
   const addChart = async (chartType: string): Promise<void> => {
+    if (READ_ONLY_MODE) return
+
     const language = detectSupportedLanguage(navigator.language)
     const serverResponse: Response = await fetch('/api/charts', {
       method: 'POST',
@@ -54,14 +58,15 @@ function RightColumn(): React.ReactElement {
                 defaultMessage="Visualise feedback!"
               /></li>
             </ul>
+            <MaintenanceNotice />
             <ButtonGroup>
-              <Button className="border border-white" variant="primary" onClick={() => { void (async () => { await addChart('live') })() }}>
+              <Button className="border border-white" variant="primary" disabled={READ_ONLY_MODE} onClick={() => { void (async () => { await addChart('live') })() }}>
                 <FormattedMessage
                   id="start.buttons.live"
                   defaultMessage="Text"
                 />
               </Button>
-              <Button className="border border-white" variant="primary" onClick={() => { void (async () => { await addChart('feedback') })() }}>
+              <Button className="border border-white" variant="primary" disabled={READ_ONLY_MODE} onClick={() => { void (async () => { await addChart('feedback') })() }}>
                 <FormattedMessage
                   id="start.buttons.feedback"
                   defaultMessage="Feedback"

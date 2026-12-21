@@ -6,6 +6,7 @@ import { FormattedMessage, useIntl } from 'react-intl'
 import { ShareModal } from './ShareModal'
 import { Share2, Settings } from 'react-feather'
 import { SettingsComponent } from './SettingsComponent'
+import { READ_ONLY_MODE } from '../maintenance'
 
 interface AdminOptionToolbarProps {
   id: string | undefined
@@ -127,7 +128,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
     <div>
       <Row className="mt-2">
         <Col className="d-flex">
-          {(setWordFilter != null) &&
+          {!READ_ONLY_MODE && (setWordFilter != null) &&
           <>
             <ButtonToolbar aria-label="Chart settings" data-testid="feedback-chart-admin-settings" className="d-none d-lg-block">
               {createCategoryFiltersForLgScreens()}
@@ -136,6 +137,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
           }
           <div className="ms-auto">
             <ButtonGroup>
+              {!READ_ONLY_MODE &&
               <Button
                 onClick={() => setSettingsOpen(!openSettings)}
                 aria-controls="color-pickers-card"
@@ -143,6 +145,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
                 data-testid="settings-button">
                 <Settings aria-label={intl.formatMessage({ id: 'toolbar.buttons.settings', defaultMessage: 'Toggle Settings' })}></Settings>
               </Button>
+              }
               <Overlay target={shareModalToolTipTarget.current} show={(showSharingOption && !openShareModal)} placement="bottom">
                 {(props) => (<Tooltip id="share-feedback-tooltip" {...props}>
                   {intl.formatMessage({ defaultMessage: 'Share a link to your feedback chart to allow others to add new words.', id: 'chart.buttons.share.feedback' })}
@@ -157,6 +160,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
               >
                 <Share2 />
               </Button>
+              {!READ_ONLY_MODE &&
               <DropdownButton
                 as={ButtonGroup}
                 id="bg-nested-dropdown"
@@ -167,6 +171,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
               >
                 {createCategoryFiltersForSmScreens()}
               </DropdownButton>
+              }
               <DropdownButton
                 as={ButtonGroup}
                 id="bg-nested-dropdown"
@@ -187,6 +192,7 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
                   />
                 </Dropdown.Item>
               </DropdownButton>
+              {!READ_ONLY_MODE &&
               <Button className="me-4" onClick={async (_event) => await clearChart()} variant="danger" title={intl.formatMessage({
                 defaultMessage: 'Danger', id: 'toolbar.buttons.danger'
               })}>
@@ -194,13 +200,14 @@ export function AdminOptionToolbar({ adminId, language, filterFromServer, setCol
                   defaultMessage="Clear" id="toolbar.buttons.clear"
                 />
               </Button>
+              }
             </ButtonGroup>
           </div>
         </Col>
       </Row>
       <Row>
         <Col>
-          <SettingsComponent wordChartSettings={wordChartSettings} categoryColors={categoryColors} openSettings={openSettings} setRotationAngle={setRotationAngle} language={language} setLanguage={setLanguage} setColorThemeGrey={setColorThemeGrey} setColorForCategory={setColorForCategory} setColorThemeByCategory={setColorThemeByCategory} setColorThemeFancy={setColorThemeFancy} />
+          {!READ_ONLY_MODE && <SettingsComponent wordChartSettings={wordChartSettings} categoryColors={categoryColors} openSettings={openSettings} setRotationAngle={setRotationAngle} language={language} setLanguage={setLanguage} setColorThemeGrey={setColorThemeGrey} setColorForCategory={setColorForCategory} setColorThemeByCategory={setColorThemeByCategory} setColorThemeFancy={setColorThemeFancy} />}
         </Col>
       </Row>
       {

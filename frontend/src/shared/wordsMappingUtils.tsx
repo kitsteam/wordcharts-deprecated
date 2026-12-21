@@ -5,6 +5,7 @@ import { GrammaticalCategoryColors, GrammaticalCategoryIndex, ServerWord } from 
 import { FormattedMessage } from 'react-intl'
 import { GrammaticalCategory } from './components/GrammaticalCategory'
 import { Trash2 } from 'react-feather'
+import { READ_ONLY_MODE } from './maintenance'
 
 const wordsAsTableRows = (words: ServerWord[], deleteWord: (event: React.MouseEvent<HTMLElement>) => void): React.ReactNode => {
   return words.sort((wordOne: ServerWord, wordTwo: ServerWord) => wordTwo.value - wordOne.value).map((wordEntry: ServerWord, index: number) => {
@@ -21,9 +22,11 @@ const wordsAsTableRows = (words: ServerWord[], deleteWord: (event: React.MouseEv
 
           <GrammaticalCategory word={wordEntry.name} category={wordEntry.grammatical_categories[0]}></GrammaticalCategory>
 
+          {!READ_ONLY_MODE &&
           <Button variant="danger" onClick={deleteWord} value={wordEntry.name} className="d-flex" data-testid="delete-word">
             <Trash2 />
           </Button>
+          }
         </ButtonGroup>
       </div >
     )
