@@ -253,5 +253,8 @@
   },
   "maintenance.notice": {
     "defaultMessage": "Wordcharts wird zeitnahe durch eine neue Version abgelöst. Es kann bis dahin nur lesend auf alte Ressourcen zugegriffen werden."
+  },
+  "maintenance.shutdown": {
+    "defaultMessage": "Die aktuelle Version von WordCharts wird am {date} vollständig abgeschalten."
   }
 }

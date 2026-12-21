@@ -36,6 +36,9 @@ services:
       URL_PORT: ${DOCKER_COMPOSE_APP_PROD_URL_PORT:-443}
       # Internally used Port
       PORT: ${DOCKER_COMPOSE_APP_PROD_PORT_TARGET:-4000}
+      # Optional: date (YYYY-MM-DD) on which this installation is shut down.
+      # If set, the maintenance notice additionally announces the shutdown date.
+      MAINTENANCE_SHUTDOWN_DATE: ${DOCKER_COMPOSE_APP_PROD_MAINTENANCE_SHUTDOWN_DATE:-}
       # Max input for NLP TAGGER - should be the same as VITE_NLP_WORD_TAGGER_MAX_INPUT which is used in the frontend
       NLP_WORD_TAGGER_MAX_INPUT: 500
 
