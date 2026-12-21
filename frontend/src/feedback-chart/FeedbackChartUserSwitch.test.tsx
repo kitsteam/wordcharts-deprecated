@@ -1,8 +1,12 @@
+import { vi } from 'vitest'
 import { describe, expect, test } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { FeedbackChartUserSwitch } from './FeedbackChartUserSwitch'
 import { IntlProvider } from 'react-intl'
 import { MemoryRouter } from 'react-router-dom'
+
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('../shared/maintenance', () => ({ READ_ONLY_MODE: false }))
 
 describe('FeedbackChartUserSwitch', () => {
   test('with adminId available', async () => {

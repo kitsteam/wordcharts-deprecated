@@ -6,6 +6,9 @@ import { LiveChartSocketContainer } from './LiveChartSocketContainer'
 import { MemoryRouter } from 'react-router-dom'
 import { IntlProvider } from 'react-intl'
 
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('../shared/maintenance', () => ({ READ_ONLY_MODE: false }))
+
 describe('LiveChartSocketContainer', () => {
   test('without adminId renders admin component', () => {
     const route = '/feedback/charts/123'

@@ -4,6 +4,7 @@ import Container from 'react-bootstrap/Container'
 import kitsLogoUrl from '../../assets/images/kits-logo.svg'
 import wordchartsLogoUrl from '../../assets/images/wordcharts-logo-dark.svg'
 import { NavItem } from 'react-bootstrap'
+import { MaintenanceNotice } from './MaintenanceNotice'
 
 const Layout = ({ children }: { children: React.ReactNode }): React.ReactElement => {
   //  /*"mb-3 sticky-top navbar-expand-lg navbar-light bg-white border-bottom">
@@ -24,6 +25,7 @@ const Layout = ({ children }: { children: React.ReactNode }): React.ReactElement
 
       </Navbar>
       <Container>
+        <MaintenanceNotice className="mt-3 mb-0" />
         {children}
       </Container>
     </div>

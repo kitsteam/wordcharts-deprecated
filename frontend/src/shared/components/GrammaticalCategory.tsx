@@ -3,6 +3,7 @@ import { ButtonGroup, Dropdown, DropdownButton } from 'react-bootstrap'
 import { WebsocketContext } from '../PhoenixWebsocketProvider'
 import { ALL_CATEGORIES } from '../defaultChartSettings'
 import { FormattedMessage, useIntl } from 'react-intl'
+import { READ_ONLY_MODE } from '../maintenance'
 
 interface GrammaticalCategoryProps {
   category: string
@@ -18,7 +19,7 @@ export const GrammaticalCategory = ({ word, category }: GrammaticalCategoryProps
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const changeCategory = (eventKey: string | null, event: object) => {
-    if (channel === undefined || channel.state !== 'joined') return
+    if (READ_ONLY_MODE || channel === undefined || channel.state !== 'joined') return
 
     channel.push('change_grammatical_category', { word_name: word, grammatical_category: eventKey, admin_url_id: adminId })
       .receive('error', () => {
@@ -40,6 +41,7 @@ export const GrammaticalCategory = ({ word, category }: GrammaticalCategoryProps
     title={intl.formatMessage({ id: `toolbar.buttons.dropdown.filter.${category}`, defaultMessage: category })}
     variant='primary'
     className="grammatical-dropdown-button"
+    disabled={READ_ONLY_MODE}
     onSelect={changeCategory}>
     {categoryDropdownItems}
   </DropdownButton>)

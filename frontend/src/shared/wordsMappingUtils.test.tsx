@@ -3,6 +3,9 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { mapCategoriesAsLabels, wordsAsTableRows } from './wordsMappingUtils'
 import { IntlProvider } from 'react-intl'
 
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('./maintenance', () => ({ READ_ONLY_MODE: false }))
+
 describe('AdminOptionToolbar', () => {
   describe('wordsAsTableRows', () => {
     const setup = (mock = vi.fn()): void => {

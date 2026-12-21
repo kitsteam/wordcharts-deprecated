@@ -12,6 +12,8 @@ defmodule WordchartsWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
+    # maintenance mode: charts can only be read, not created or modified
+    plug WordchartsWeb.Plugs.ReadOnly
   end
 
   scope "/api", WordchartsWeb do

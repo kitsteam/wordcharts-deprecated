@@ -4,6 +4,9 @@ import { AdminOptionToolbar } from './AdminOptionToolbar'
 import { MemoryRouter } from 'react-router-dom'
 import { IntlProvider } from 'react-intl'
 
+// these tests cover the editing features, which are deactivated in maintenance (read-only) mode
+vi.mock('../maintenance', () => ({ READ_ONLY_MODE: false }))
+
 describe('AdminOptionToolbar', () => {
   const route = '/live/charts/123'
   test('renders color filters if option is active within the toolbar', async () => {

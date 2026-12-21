@@ -6,6 +6,7 @@ import { Layout } from '../shared/components/Layout'
 import { RestChartContext, RestChartContextInterface } from './RestChartProvider'
 import { FeedbackWords, restSendFeedback } from '../shared/api'
 import { FormattedMessage } from 'react-intl'
+import { READ_ONLY_MODE } from '../shared/maintenance'
 
 function FeedbackChartUserPage(): React.ReactElement {
   const [feedbackWords, setfeedbackWords] = useState<FeedbackWords>({})
@@ -20,7 +21,7 @@ function FeedbackChartUserPage(): React.ReactElement {
   }
 
   const handleSubmit = async (event: React.SyntheticEvent<HTMLFormElement>): Promise<void> => {
-    if (id === undefined) return
+    if (READ_ONLY_MODE || id === undefined) return
 
     event.preventDefault()
     if (Object.keys(feedbackWords).length === 0) return
@@ -49,7 +50,7 @@ function FeedbackChartUserPage(): React.ReactElement {
 
   return (
     <Layout>
-      {!feedbackSent &&
+      {!READ_ONLY_MODE && !feedbackSent &&
         <div>
           <br />
           <h2>

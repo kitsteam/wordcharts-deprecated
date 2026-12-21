@@ -9,6 +9,7 @@ import { TextInputForm } from './TextInputForm'
 import { Row } from 'react-bootstrap'
 import { mapCategoriesAsLabels } from '../shared/wordsMappingUtils'
 import { FormattedMessage } from 'react-intl'
+import { READ_ONLY_MODE } from '../shared/maintenance'
 
 interface LiveChartPageProps {
   reactWordchartSettings: ReactWordcloudSettings
@@ -22,6 +23,7 @@ function LiveChartUserPage({ words, reactWordchartSettings, currentWordFilter, w
   return (
     <Layout>
       <div className="mt-2">
+        {!READ_ONLY_MODE &&
         <Row>
           <Col>
             <Card>
@@ -31,6 +33,7 @@ function LiveChartUserPage({ words, reactWordchartSettings, currentWordFilter, w
             </Card>
           </Col>
         </Row>
+        }
         <Row>
           <Col>
             <FormattedMessage
