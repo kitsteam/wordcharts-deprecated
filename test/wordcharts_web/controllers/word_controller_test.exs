@@ -19,7 +19,7 @@ defmodule WordchartsWeb.WordControllerTest do
     {:ok, conn: put_req_header(conn, "accept", "application/json")}
   end
 
-  # Wordcharts is in read-only maintenance mode: no new words can be added.
+  # WordCharts is in read-only maintenance mode: no new words can be added.
 
   describe "create word" do
     test "is rejected in read-only mode", %{conn: conn} do

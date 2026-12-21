@@ -15,7 +15,7 @@ defmodule WordchartsWeb.Plugs.ReadOnly do
     conn
     |> put_status(:forbidden)
     |> Phoenix.Controller.json(%{
-      errors: %{detail: "Wordcharts is in read-only maintenance mode"}
+      errors: %{detail: "WordCharts is in read-only maintenance mode"}
     })
     |> halt()
   end

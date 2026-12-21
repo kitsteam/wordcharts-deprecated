@@ -8,7 +8,7 @@ defmodule WordchartsWeb.ChartChannel do
 
   require Logger
 
-  # Wordcharts is in read-only maintenance mode: only joining a chart and
+  # WordCharts is in read-only maintenance mode: only joining a chart and
   # listing its words is allowed. All other events (adding words, which would
   # call the NLP tagger, changing settings, deleting words, ...) are rejected by
   # the guard clause below. The handlers are kept but are not reachable.

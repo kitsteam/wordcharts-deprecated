@@ -28,7 +28,7 @@ defmodule WordchartsWeb.ChartChannelTest do
     assert_reply ref, :ok, [%{name: "test", value: 1}]
   end
 
-  # Wordcharts is in read-only maintenance mode. No event may modify a chart and
+  # WordCharts is in read-only maintenance mode. No event may modify a chart and
   # the NLP tagger must never be called (Mox raises on any unexpected call).
   for {{event, payload}, index} <-
         [

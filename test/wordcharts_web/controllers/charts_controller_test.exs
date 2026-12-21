@@ -8,7 +8,7 @@ defmodule WordchartsWeb.ChartControllerTest do
   @create_attrs %{name: "some name", settings: %{}, language: "de"}
   @update_attrs %{name: "some updated name", settings: %{}}
 
-  # Wordcharts is in read-only maintenance mode: charts can be read, but not
+  # WordCharts is in read-only maintenance mode: charts can be read, but not
   # created, changed or deleted.
 
   describe "show chart" do

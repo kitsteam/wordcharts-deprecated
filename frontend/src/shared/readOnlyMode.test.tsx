@@ -26,7 +26,7 @@ describe('read-only maintenance mode', () => {
       </IntlProvider>
     )
 
-    expect(screen.getByText('Wordcharts wird zeitnahe durch eine neue Version abgelöst. Es kann bis dahin nur lesend auf alte Ressourcen zugegriffen werden.')).toBeDefined()
+    expect(screen.getByText('WordCharts wird zeitnahe durch eine neue Version abgelöst. Es kann bis dahin nur lesend auf alte Ressourcen zugegriffen werden.')).toBeDefined()
     expect((screen.getByText('Text').closest('button') as HTMLButtonElement).disabled).toBe(true)
     expect((screen.getByText('Feedback').closest('button') as HTMLButtonElement).disabled).toBe(true)
   })
